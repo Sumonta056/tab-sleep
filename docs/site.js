@@ -24,9 +24,10 @@ function makeTabRow(tab) {
   if (tab === activeTab) button.setAttribute("aria-current", "true");
   const icon = document.createElement("span");
   icon.className = "favicon";
+  icon.classList.toggle("badge", tab.state !== "awake");
   icon.style.background = tab.color;
   const label = document.createElement("span");
-  label.textContent = tab.state === "screen" ? `${tab.title} 🌙` : tab.title;
+  label.textContent = tab.title;
   button.append(icon, label);
   button.addEventListener("click", () => openTab(tab));
   row.append(button);
@@ -48,12 +49,14 @@ function makeTabRow(tab) {
 function render(message) {
   byId("tabs").replaceChildren(...tabs.map(makeTabRow));
   const isAsleep = activeTab.state === "screen";
-  const prefix = isAsleep ? "asleep" : "page";
+  const prefix = isAsleep ? "board" : "page";
   byId("page").hidden = isAsleep;
   byId("asleep").hidden = !isAsleep;
   byId(`${prefix}-title`).textContent = activeTab.title;
   byId(`${prefix}-host`).textContent = activeTab.host;
-  byId("screen-icon").setAttribute("href", makeIcon(activeTab.color));
+  document.querySelector(".name").classList.add("medium");
+  byId("board-icon").src = makeIcon(activeTab.color);
+  byId("screen-icon").src = makeIcon(activeTab.color);
   if (message) byId("status").textContent = message;
 }
 

@@ -1,0 +1,244 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  container-type: size;
+  color: #16262e;
+  font-family: system-ui, sans-serif;
+  text-align: left;
+}
+
+.scene::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(farthest-corner, transparent 55%, rgb(6 13 18 / 0.5));
+  content: "";
+}
+
+.stage {
+  position: relative;
+  flex: none;
+  width: min(100cqw, 177.78cqh);
+  aspect-ratio: 16 / 9;
+}
+
+.room {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  max-width: none;
+  height: 300%;
+}
+
+#screen-icon {
+  position: absolute;
+  top: 52.9%;
+  left: 84.4%;
+  width: 3.6%;
+}
+
+.board {
+  position: absolute;
+  z-index: 1;
+  top: 5.8%;
+  left: 4.5%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  box-sizing: border-box;
+  width: max(35%, 300px);
+  aspect-ratio: 560 / 372;
+  container-type: inline-size;
+  border-radius: 12px;
+  background: #a9b8c4;
+  box-shadow: 10px 14px 0 rgb(9 19 22 / 0.45);
+}
+
+.board::before {
+  position: absolute;
+  inset: 2.2cqi;
+  border-radius: 5px;
+  background: linear-gradient(130deg, #f7f6f1 58%, #fcfbf8 58.2%);
+  content: "";
+}
+
+.board > * {
+  position: relative;
+}
+
+.site {
+  display: flex;
+  gap: 3.2cqi;
+  align-items: center;
+  margin: 7.5cqi 24cqi 0 7.8cqi;
+}
+
+.site > span {
+  min-width: 0;
+}
+
+#board-icon {
+  box-sizing: border-box;
+  flex: none;
+  width: 13.6cqi;
+  padding: 1.8cqi;
+  border-radius: 3cqi;
+  background: #0c1530;
+}
+
+.state,
+#board-host {
+  display: block;
+  overflow: hidden;
+  font-size: 4.2cqi;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state {
+  color: #b34633;
+  font-weight: 600;
+}
+
+#board-host {
+  color: #51636e;
+}
+
+.name {
+  align-self: center;
+  display: -webkit-box;
+  margin: 0 7cqi;
+  overflow: hidden;
+  font-size: 11cqi;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.name.medium {
+  font-size: 7.6cqi;
+}
+
+.name.long {
+  font-size: 6.2cqi;
+}
+
+#board-title {
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 42%, #ffd277 42% 90%, transparent 90%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.action {
+  display: flex;
+  gap: 2.2cqi;
+  align-items: center;
+  justify-self: start;
+  margin: 0 0 9cqi 7.8cqi;
+  padding: 3cqi 5.4cqi 3cqi 4.6cqi;
+  border-radius: 2.9cqi;
+  background: #b94733;
+  color: #fff3dc;
+  font-size: 5cqi;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.action svg {
+  width: 6.4cqi;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.board > .sticky {
+  position: absolute;
+  top: 6.2cqi;
+  right: 7.4cqi;
+  width: 13cqi;
+  height: 13cqi;
+  background: repeating-linear-gradient(transparent 0 2.2cqi, #b98a35 2.2cqi 2.8cqi) 2.4cqi 1.6cqi / 8cqi 8.4cqi no-repeat #ffd277;
+  rotate: 5deg;
+}
+
+.board > .diagram {
+  position: absolute;
+  right: 7.6cqi;
+  bottom: 6.4cqi;
+  width: 27cqi;
+  fill: none;
+  stroke: #51636e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram .boxes {
+  stroke: #35707a;
+}
+
+.board > .tray {
+  position: absolute;
+  bottom: -1.7cqi;
+  left: 28cqi;
+  display: flex;
+  gap: 1.4cqi;
+  width: 44cqi;
+  height: 2.4cqi;
+  padding-left: 3cqi;
+  border-radius: 4px;
+  background: #8395a3;
+}
+
+.tray i {
+  width: 9.6cqi;
+  height: 2cqi;
+  margin-top: -1.8cqi;
+  border-radius: 1cqi;
+  background: #c4523f;
+}
+
+.tray i:nth-child(2) {
+  background: #35707a;
+}
+
+.tray i:nth-child(3) {
+  background: #22303a;
+}
+
+@container (max-width: 700px) or (max-aspect-ratio: 1/1) {
+  .stage {
+    position: static;
+    display: contents;
+  }
+
+  .board {
+    top: max(16px, 24cqh - 90px);
+    left: 50%;
+    width: min(88cqw, 560px, 78cqh);
+    translate: -50%;
+  }
+
+  .room {
+    --width: max(100cqw, 92cqh);
+    top: auto;
+    bottom: calc(var(--width) * -0.5625);
+    left: calc(var(--width) * -1.03);
+    width: calc(var(--width) * 3);
+    height: auto;
+  }
+
+  #screen-icon {
+    display: none;
+  }
+}

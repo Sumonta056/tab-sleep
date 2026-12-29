@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Tab Sleep",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Put tabs to sleep by hand to free memory. Click a tab to wake it.",
   "minimum_chrome_version": "121",
-  "permissions": ["activeTab", "contextMenus"],
+  "permissions": ["activeTab", "contextMenus", "favicon"],
   "incognito": "split",
   "background": {
     "service_worker": "background.js"

@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/sleep-screen.png" alt="The sleep screen: a developer asleep in bed next to a desk, with the icon of the site on the monitor" width="100%">
+  <img src="docs/sleep-screen.png" alt="The sleep screen: a bedroom at night with a whiteboard that shows the site name and a Wake this tab button, a window with a city, a developer asleep in bed and a desk with a computer" width="100%">
 </p>
 
 ## Contents
@@ -48,8 +48,8 @@ You keep many tabs open, but you do not use all of them. Each one uses memory. B
 - **Sleep from the tab menu.** Right-click any tab, also in the vertical tab list. You do not need to open it.
 - **Sleep from the page or the keyboard.** Use the page menu or a shortcut for the current tab.
 - **Sleep many tabs.** Select tabs, then sleep them together. Tabs that play sound stay awake.
-- **A sleep screen.** The tab on your screen shows a developer who sleeps next to a desk.
-- **The site icon stays.** You still recognize each tab in your list.
+- **A sleep screen.** The tab on your screen shows a bedroom at night. A whiteboard shows the name of the site and a **Wake this tab** button. A click anywhere wakes the tab.
+- **A moon badge.** The site icon stays, with a small moon on it, so you still recognize each tab in your list.
 - **Nothing automatic.** A tab sleeps only when you tell it to.
 
 ## Install
@@ -107,10 +107,11 @@ Tab Sleep has no server, no account and no tracking. The developer receives no d
 | Permission | Why it is needed |
 | --- | --- |
 | `contextMenus` | Add **Sleep tab** to the menus |
-| `activeTab` | Read the title, address and icon of a tab, only when you use Tab Sleep on it |
+| `activeTab` | Read the title and address of a tab, only when you use Tab Sleep on it |
+| `favicon` | Show the site icon that the browser already saved |
 
+- Chrome shows one warning at install: "Read the icons of the websites that you visit". It comes from the `favicon` permission. Tab Sleep uses the icons only on your computer.
 - The sleep screen keeps the title and address of the site in its own address. They can show in your browser history.
-- The sleep screen shows the icon of the site. The browser can request that icon from the site.
 
 ## Project files
 
@@ -119,9 +120,11 @@ Tab Sleep is plain JavaScript. It has no dependencies and no build step.
 ```
 manifest.json    Manifest V3 settings, permissions and shortcut
 background.js    Menu, shortcut and sleep logic
-sleep.html       Sleep screen and its drawing
-sleep.css        Sleep screen style and movement
-sleep.js         Wakes the site and shows its title and icon
+sleep.html       Sleep screen
+sleep.css        Sleep screen page style
+scene.css        Whiteboard and room layout (docs/ has a copy)
+room.svg         Drawing of the room and its movement (docs/ has a copy)
+sleep.js         Wakes the site and shows its title and the moon badge
 icons/           Extension icons
 docs/            Website (GitHub Pages)
 ```

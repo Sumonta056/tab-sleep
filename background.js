@@ -1,4 +1,5 @@
 const SLEEP_PAGE = chrome.runtime.getURL("sleep.html");
+const WEB_PAGE = /^https?:/;
 
 function createMenu(contexts) {
   chrome.contextMenus.create({ id: "sleep-tab", title: "Sleep tab", contexts });
@@ -14,11 +15,7 @@ async function installMenu() {
 }
 
 async function showSleepScreen(tab) {
-  const details = new URLSearchParams({
-    title: tab.title ?? "",
-    url: tab.url,
-    icon: tab.favIconUrl ?? "",
-  });
+  const details = new URLSearchParams({ title: tab.title ?? "", url: tab.url });
   await chrome.tabs.update(tab.id, { url: `${SLEEP_PAGE}#${details}` });
 }
 
@@ -37,7 +34,7 @@ async function moveToAwakeTab(windowId, sleepingIds) {
 async function sleepTab(tab, sleepingIds = [tab.id]) {
   if (tab.discarded || tab.url?.startsWith(SLEEP_PAGE)) return;
   if (tab.active) {
-    if (/^https?:/.test(tab.url)) return showSleepScreen(tab);
+    if (WEB_PAGE.test(tab.url)) return showSleepScreen(tab);
     await moveToAwakeTab(tab.windowId, sleepingIds);
   }
   await chrome.tabs.discard(tab.id);
@@ -64,6 +61,15 @@ async function sleepTabOrSelection(tab) {
   await sleepTab(tab);
 }
 
+async function wakeSleepScreen(tabId) {
+  const tab = await chrome.tabs.get(tabId);
+  const currentUrl = tab.pendingUrl || tab.url;
+  if (!currentUrl?.startsWith(SLEEP_PAGE)) return;
+  const details = new URLSearchParams(new URL(currentUrl).hash.slice(1));
+  const siteUrl = details.get("url");
+  if (WEB_PAGE.test(siteUrl)) await chrome.tabs.update(tabId, { url: siteUrl });
+}
+
 async function discardHiddenSleepScreens() {
   const hiddenTabs = await chrome.tabs.query({
     active: false,
@@ -79,7 +85,9 @@ async function discardHiddenSleepScreens() {
 
 chrome.runtime.onInstalled.addListener(installMenu);
 
-chrome.tabs.onActivated.addListener(discardHiddenSleepScreens);
+chrome.tabs.onActivated.addListener(({ tabId }) =>
+  Promise.all([wakeSleepScreen(tabId), discardHiddenSleepScreens()]),
+);
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (tab) return sleepTabOrSelection(tab);
